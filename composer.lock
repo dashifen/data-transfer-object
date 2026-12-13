@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "addbafcf15abf4062c819d73244d3cb7",
+    "content-hash": "0fcc73c7ba5cef7c40dfa20846dd95f1",
     "packages": [
         {
             "name": "dashifen/debugging",
@@ -45,24 +45,25 @@
                 "issues": "https://github.com/dashifen/debugging/issues",
                 "source": "https://github.com/dashifen/debugging/tree/1.0.2"
             },
-            "time": "2024-01-08T14:24:44+00:00"
+            "time": "2024-01-08T14:24:44+00:00",
+            "published-time": "2024-01-08T14:24:58+00:00"
         },
         {
             "name": "dashifen/exception",
-            "version": "1.2.1",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dashifen/exception.git",
-                "reference": "b57568029d4a99a4c875d6f96220739ccda8eec1"
+                "reference": "f178eb27e09132bbd5d51b0ab980f08d7299ba71"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dashifen/exception/zipball/b57568029d4a99a4c875d6f96220739ccda8eec1",
-                "reference": "b57568029d4a99a4c875d6f96220739ccda8eec1",
+                "url": "https://api.github.com/repos/dashifen/exception/zipball/f178eb27e09132bbd5d51b0ab980f08d7299ba71",
+                "reference": "f178eb27e09132bbd5d51b0ab980f08d7299ba71",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.3"
+                "php": ">=8.5"
             },
             "type": "library",
             "autoload": {
@@ -85,9 +86,10 @@
             "description": "a base class for exceptions in Dashifen's other work",
             "support": {
                 "issues": "https://github.com/dashifen/exception/issues",
-                "source": "https://github.com/dashifen/exception/tree/1.2.1"
+                "source": "https://github.com/dashifen/exception/tree/2.0.0"
             },
-            "time": "2025-01-02T17:24:05+00:00"
+            "time": "2026-12-13T00:28:00+00:00",
+            "published-time": "2026-12-13T00:28:28+00:00"
         }
     ],
     "packages-dev": [],
@@ -100,5 +102,5 @@
         "php": ">=8.4"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }

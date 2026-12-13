@@ -1,6 +1,6 @@
 {
   "name": "dashifen/data-transfer-object",
-  "description": "An object that exists to transfer data.",
+  "description": "An object that exists to store and transfer data.",
   "minimum-stability": "stable",
   "license": "WTFPL",
   "type": "library",
@@ -19,7 +19,7 @@
   "require": {
     "php": ">=8.4",
     "dashifen/debugging": "^1.0",
-    "dashifen/exception": "^1.2"
+    "dashifen/exception": "^2.0"
   },
   "config": {
     "optimize-autoloader": true,

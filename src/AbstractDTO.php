@@ -12,8 +12,8 @@ use Dashifen\DTO\Traits\DataTransferTrait;
  * Abstract Data Transfer Object (DTO)
  *
  * This object uses the DataTransferTrait and implements some useful core PHP
- * interfaces so it can interact with the rest of your ecosystem.  If your
- * object doesn't need these capabilities, you can use the trait directly.
+ * interfaces and magic methods.  If your object doesn't need these behaviors,
+ * you can use the trait directly.
  */
 abstract class AbstractDTO implements JsonSerializable, IteratorAggregate
 {

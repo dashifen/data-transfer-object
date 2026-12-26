@@ -1,19 +1,21 @@
 <?php
 
-namespace Dashifen\DTO;
+namespace Dashifen\DTO\Traits;
 
 use ReflectionClass;
 use PropertyHookType;
 use ArgumentCountError;
 use ReflectionProperty;
 use ReflectionParameter;
+use ReflectionException;
+use Dashifen\DTO\DTOException;
 
 trait DataTransferTrait
 {
   /**
    * Given an associative array of data, identifies which values within it
    * shall be passed to this object's constructor.  the suppressed inspection
-   * hides a PHPStorm warning caused by this trait's inability to know the
+   * hides a PhpStorm warning caused by this trait's inability to know the
    * number of parameters needed by the constructor within this scope.
    *
    * @param array $data
@@ -58,7 +60,7 @@ trait DataTransferTrait
       
       $message = sizeof($missing) > 1
         ? 'Unmet requirements: ' . join(', ', $missing)
-        : 'Unmet requirement: ' . join(', ', $missing);
+        : 'Unmet requirement: ' . array_first($missing);
       
       throw new DTOException($message, DTOException::UNMET_REQUIREMENT, $e);
     }
@@ -91,8 +93,19 @@ trait DataTransferTrait
         continue;
       }
       
-      if ($property->isInitialized($this)) {
-        $array[$property->getName()] = $property->getValue($this);
+      try {
+        if ($property->isInitialized($this)) {
+          $array[$property->getName()] = $property->getValue($this);
+        }
+      } catch (ReflectionException) {
+        
+        // the ReflectionProperty::isInitialized method throws this exception
+        // when we attempt to access an inaccessible property.  however, we
+        // only select accessible ones above, so we should never end up here.
+        // if we do, though, we'll continue because we don't want to include
+        // inaccessible data herein regardless.
+        
+        continue;
       }
     }
   

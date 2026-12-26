@@ -12,10 +12,9 @@ use Dashifen\DTO\Traits\DataTransferTrait;
 /**
  * Abstract Data Transfer Object (DTO)
  *
- * This object uses the DataTransferTrait, implements some useful core PHP
- * interfaces, and adds a few magic methods so it can interact with the rest of
- * your ecosystem.  If your object doesn't need these capabilities, you can use
- * the trait directly.
+ * This object uses the DataTransferTrait and implements some useful core PHP
+ * interfaces so it can interact with the rest of your ecosystem.  If your
+ * object doesn't need these capabilities, you can use the trait directly.
  */
 abstract class AbstractDTO implements Serializable, JsonSerializable, IteratorAggregate
 {
@@ -44,7 +43,6 @@ abstract class AbstractDTO implements Serializable, JsonSerializable, IteratorAg
   public function unserialize(string $data): void
   {
     $data = unserialize($data);
-    $temp = static::fromArray($data);
     
     // we could just loop over $data as property/value pairs, but we want to
     // perform the error checking routines within the data transfer trait's
@@ -52,7 +50,7 @@ abstract class AbstractDTO implements Serializable, JsonSerializable, IteratorAg
     // loop over its properties to set ours.  and, we know we can perform that
     // loop because of the getIterator method below.
     
-    foreach ($temp as $property => $value) {
+    foreach (static::fromArray($data) as $property => $value) {
       $this->$property = $value;
     }
   }

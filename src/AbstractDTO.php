@@ -10,9 +10,10 @@ use IteratorAggregate;
 /**
  * Abstract Data Transfer Object (DTO)
  *
- * This object uses the DataTransferTrait and implements two PHP interfaces:
- * JsonSerializable and IteratorAggregate.  If your object doesn't need these
- * capabilities, you can use the trait directly.
+ * This object uses the DataTransferTrait, implements some useful core PHP
+ * interfaces, and a few magic methods so it can interact with the rest of your
+ * ecosystem.  If your object doesn't need these capabilities, you can use the
+ * trait directly.
  */
 abstract class AbstractDTO implements JsonSerializable, IteratorAggregate
 {
@@ -20,8 +21,41 @@ abstract class AbstractDTO implements JsonSerializable, IteratorAggregate
   
   /**
    * Uses toArray, defined in the data transfer trait, to produce an array of
-   * initialized properties for this object.  This allows our objects to be
-   * passed through json_encode.
+   * initialized properties for this object used when it is passed through
+   * serialize().
+   *
+   * @return array
+   */
+  public function __serialize(): array
+  {
+    return $this->toArray();
+  }
+  
+  /**
+   * Receives an array of data and hydrates our object.
+   *
+   * @param array $data
+   *
+   * @return void
+   * @throws DTOException
+   */
+  public function __unserialize(array $data): void
+  {
+    // we could just loop over $data as property/value pairs, but we want to
+    // perform the error checking routines within the data transfer trait's
+    // fromArray method which returns an extension of this object.  then we can
+    // loop over its properties to set ours.  and, we know we can perform that
+    // loop because of the getIterator method below.
+    
+    foreach (static::fromArray($data) as $property => $value) {
+      $this->$property = $value;
+    }
+  }
+  
+  /**
+   * Uses toArray, defined in the data transfer trait, to produce an array of
+   * initialized properties for this object used when it is passed through
+   * json_encode().
    *
    * @return array
    */

@@ -3,7 +3,6 @@
 namespace Dashifen\DTO;
 
 use Traversable;
-use Serializable;
 use ArrayIterator;
 use JsonSerializable;
 use IteratorAggregate;
@@ -16,7 +15,7 @@ use Dashifen\DTO\Traits\DataTransferTrait;
  * interfaces so it can interact with the rest of your ecosystem.  If your
  * object doesn't need these capabilities, you can use the trait directly.
  */
-abstract class AbstractDTO implements Serializable, JsonSerializable, IteratorAggregate
+abstract class AbstractDTO implements JsonSerializable, IteratorAggregate
 {
   use DataTransferTrait;
   
@@ -25,25 +24,23 @@ abstract class AbstractDTO implements Serializable, JsonSerializable, IteratorAg
    * initialized properties for this object used when it is passed through
    * serialize().
    *
-   * @return string
+   * @return array
    */
-  public function serialize(): string
+  public function __serialize(): array
   {
-    return serialize($this->toArray());
+    return $this->toArray();
   }
   
   /**
    * Receives an array of data and hydrates our object.
    *
-   * @param string $data
+   * @param array $data
    *
    * @return void
    * @throws DTOException
    */
-  public function unserialize(string $data): void
+  public function __unserialize(array $data): void
   {
-    $data = unserialize($data);
-    
     // we could just loop over $data as property/value pairs, but we want to
     // perform the error checking routines within the data transfer trait's
     // fromArray method which returns an extension of this object.  then we can

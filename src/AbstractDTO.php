@@ -3,19 +3,21 @@
 namespace Dashifen\DTO;
 
 use Traversable;
+use Serializable;
 use ArrayIterator;
 use JsonSerializable;
 use IteratorAggregate;
+use Dashifen\DTO\Traits\DataTransferTrait;
 
 /**
  * Abstract Data Transfer Object (DTO)
  *
  * This object uses the DataTransferTrait, implements some useful core PHP
- * interfaces, and a few magic methods so it can interact with the rest of your
- * ecosystem.  If your object doesn't need these capabilities, you can use the
- * trait directly.
+ * interfaces, and adds a few magic methods so it can interact with the rest of
+ * your ecosystem.  If your object doesn't need these capabilities, you can use
+ * the trait directly.
  */
-abstract class AbstractDTO implements JsonSerializable, IteratorAggregate
+abstract class AbstractDTO implements Serializable, JsonSerializable, IteratorAggregate
 {
   use DataTransferTrait;
   
@@ -24,30 +26,33 @@ abstract class AbstractDTO implements JsonSerializable, IteratorAggregate
    * initialized properties for this object used when it is passed through
    * serialize().
    *
-   * @return array
+   * @return string
    */
-  public function __serialize(): array
+  public function serialize(): string
   {
-    return $this->toArray();
+    return serialize($this->toArray());
   }
   
   /**
    * Receives an array of data and hydrates our object.
    *
-   * @param array $data
+   * @param string $data
    *
    * @return void
    * @throws DTOException
    */
-  public function __unserialize(array $data): void
+  public function unserialize(string $data): void
   {
+    $data = unserialize($data);
+    $temp = static::fromArray($data);
+    
     // we could just loop over $data as property/value pairs, but we want to
     // perform the error checking routines within the data transfer trait's
     // fromArray method which returns an extension of this object.  then we can
     // loop over its properties to set ours.  and, we know we can perform that
     // loop because of the getIterator method below.
     
-    foreach (static::fromArray($data) as $property => $value) {
+    foreach ($temp as $property => $value) {
       $this->$property = $value;
     }
   }

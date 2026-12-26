@@ -1,6 +1,6 @@
 <?php
 
-namespace Dashifen\DTO;
+namespace Dashifen\DTO\Traits;
 
 use ReflectionClass;
 use PropertyHookType;
@@ -8,6 +8,7 @@ use ArgumentCountError;
 use ReflectionProperty;
 use ReflectionParameter;
 use ReflectionException;
+use Dashifen\DTO\DTOException;
 
 trait DataTransferTrait
 {

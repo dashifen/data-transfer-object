@@ -18,14 +18,9 @@ There are two ways to implement these capabilities:
 
 ### Which One Should I Use?
 
-The `AbstractDTO` object uses the trait and implements the `JsonSerializable`
-and `IteratorAggregate` interfaces.  The former allows you to pass a DTO 
-through the `json_encode` function.  The latter lets you use them in `foreach`
-loops without explicitly calling their `toArray` method in your code.  It also implements the `__serialize` and `__unserialize` magic methods.
+The `AbstractDTO` object uses the trait and implements the `Serializable`,  `JsonSerializable`, and `IteratorAggregate` interfaces.  This allows you to `serialize`, `unserialize`, and `json_encode` these objects as well as use them within `foreach` loops.  If you don't need these behaviors, you can just `use` the trait.  
 
-If you don't need these behaviors, you can just `use` the trait.  I tend to 
-extend the object, but that's mostly so that I don't forget to do so at some
-point when it matters.
+I tend to extend the object, but that's mostly so that I don't forget to do so at some point when it matters.
 
 ## Opinions
 
@@ -72,7 +67,21 @@ class Person
     },
     
     protected(set) ?string $usaPhone = null {
-      set => preg_replace('/\D/', '', $value);
+      set {
+        $digits = preg_replace('/\D/', '', $value);
+        if (strlen($digits) === 11 && str_starts_with($digits, 1)) {
+          
+          // USA phone numbers are 10 digits long.  if this one is 11 and the
+          // first digit is a 1, we're going to assume it's the country code
+          // and remove it.  this is helpful, too, when unserializing this 
+          // object's data because the getter below adds that code.
+          
+          $digits = substr($digits, 1);
+        }
+        
+        $this->usaPhone = $digits;
+      }
+      
       get => vsprintf('+1 (%s) %s-%s', [
         substr($this->usaPhone, 0, 3),
         substr($this->usaPhone, 3, 3),
